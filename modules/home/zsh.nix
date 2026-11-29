@@ -7,11 +7,14 @@
   cfg = config.sk.home.sshAgent;
 in {
   options.sk.home.sshAgent = {
-    enable = lib.mkEnableOption "using Proton Pass as the SSH agent";
+    enable = lib.mkEnableOption "using Keyguard as the SSH agent";
 
     socketPath = lib.mkOption {
       type = lib.types.str;
-      default = "${config.home.homeDirectory}/.ssh/proton-pass-ssh-agent.sock";
+      default =
+        if pkgs.stdenv.hostPlatform.isLinux
+        then "$XDG_RUNTIME_DIR/keyguard-ssh-agent.sock"
+        else "${config.home.homeDirectory}/.keyguard/ssh-agent.sock";
       description = "Path to the SSH agent socket exported as SSH_AUTH_SOCK.";
     };
   };
@@ -35,7 +38,7 @@ in {
           '')
           (lib.mkOrder 550 (builtins.readFile ../../config/zsh/zshrc))
           (lib.mkOrder 1000 (lib.optionalString cfg.enable ''
-            export SSH_AUTH_SOCK=${cfg.socketPath}
+            export SSH_AUTH_SOCK="${cfg.socketPath}"
           ''))
         ];
         oh-my-zsh = {

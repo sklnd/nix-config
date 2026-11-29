@@ -10,7 +10,6 @@
       firefox
       gimp
       kitty
-      protonvpn-gui
       (symlinkJoin {
         name = "signal-desktop";
         paths = [signal-desktop];
