@@ -72,8 +72,9 @@ in {
             activate_aggressive = true;
           };
           tools = {
-            node = "24";
-            uv = "0.13.5";
+            node = "26";
+            uv = "0.13";
+            python = "3.15";
           };
           settings.pipx.uvx = true;
         };
