@@ -70,6 +70,7 @@ in {
           settings = {
             experimental = true;
             activate_aggressive = true;
+            all_compile = false;
           };
           tools = {
             node = "26";
