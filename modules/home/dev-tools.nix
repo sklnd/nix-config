@@ -31,8 +31,6 @@ in {
         }))
         neovim-remote
         ngrok
-        ollama
-        orca
         postgresql
         rustup
         stylua
