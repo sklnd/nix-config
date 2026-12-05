@@ -22,6 +22,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.llm-agents.follows = "llm-agents";
     };
+    rex.url = "https://pkgs.superlogical.com/rex/nix/stable.tar.gz";
   };
 
   outputs = {
@@ -32,6 +33,7 @@
     nvim,
     llm-agents,
     pi-agent,
+    rex,
     ...
   }: let
     # Custom packages overlay
@@ -120,6 +122,7 @@
       "chris@hydrogen" = buildHomeConfig {
         host = hostConfigurations.hydrogen;
         gui = false;
+        extraModules = [rex.homeManagerModules.default];
       };
       "chris@helium" = buildHomeConfig {
         host = hostConfigurations.helium;
