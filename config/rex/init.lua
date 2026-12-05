@@ -1,5 +1,6 @@
 local prefix = 'ctrl+a>'
 
+rex.bind(prefix .. 'r', 'session.rename')
 rex.bind(prefix .. 'shift+[Backslash]', 'pane.split', { direction = 'right' })
 rex.bind(prefix .. '-', 'pane.split', { direction = 'down' })
 
