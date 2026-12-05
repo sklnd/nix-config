@@ -25,5 +25,8 @@ in {
 
   networking.hostName = machineDefs.hostname;
 
+  # Start the personal Rex service at boot and keep it running after logout.
+  users.users.chris.linger = true;
+
   system.stateVersion = "24.11";
 }
