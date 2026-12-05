@@ -1,4 +1,10 @@
-{pkgs, ...}: {
+{
+  lib,
+  pkgs,
+  ...
+}: let
+  sshDropIn = "config.d/50-nix.conf";
+in {
   imports = [
     ./applications.nix
     ./dev-tools.nix
@@ -15,6 +21,16 @@
       cat = "bat";
     };
   };
+
+  programs.ssh = {
+    enable = true;
+    enableDefaultConfig = false;
+  };
+  # Leave the main SSH config writable for local tools and settings.
+  home.file.".ssh/config".target = ".ssh/${sshDropIn}";
+  home.activation.ensureSshInclude = lib.hm.dag.entryAfter ["linkGeneration"] ''
+    run ${lib.getExe pkgs.python3} ${../../scripts/ensure-ssh-include.py} "$HOME/.ssh/config" "${sshDropIn}"
+  '';
 
   nixpkgs = {
     config = {

@@ -13,5 +13,6 @@
     copyApps.enable = true;
   };
 
+  programs.ssh.settings.hydrogen.ForwardAgent = true;
   sk.home.sshAgent.enable = true;
 }
