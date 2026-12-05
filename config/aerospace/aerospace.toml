@@ -170,6 +170,10 @@ alt-shift-l = ['join-with right', 'mode main']
     run = 'move-node-to-workspace t' # mnemonics t - Terminal
 
 [[on-window-detected]]
+    if.app-id = 'com.superlogical.rex'
+    run = 'move-node-to-workspace t'
+
+[[on-window-detected]]
     if.app-id = 'org.mozilla.firefox'
     run = 'move-node-to-workspace b' # mnemonics b - Web browser
 
