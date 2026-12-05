@@ -3,6 +3,14 @@ default: nix
 home:
     home-manager switch --flake . -b backup
 
+# Run inside Rex with client Remote Control enabled.
+[macos]
+rex-font:
+    rex do client.setting.terminal.typography.font 'value=Monaspace Neon NF'
+    rex do client.setting.terminal.typography.style value=Medium
+    rex do client.setting.terminal.typography.size value=14
+    rex do client.setting.terminal.advanced_fonts.ligatures value=true
+
 sketchybar: nix
     sketchybar --reload
 

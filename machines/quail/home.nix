@@ -2,7 +2,10 @@
   home = {
     username = "chris";
     homeDirectory = "/Users/chris";
-    packages = [(pkgs.callPackage ../../pkgs/keyguard.nix {})];
+    packages = [
+      (pkgs.callPackage ../../pkgs/keyguard.nix {})
+      (pkgs.callPackage ../../pkgs/vendored/rex-terminal.nix {})
+    ];
   };
 
   targets.darwin = {
