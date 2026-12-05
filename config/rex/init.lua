@@ -1,6 +1,12 @@
 local prefix = 'ctrl+a>'
 
 rex.bind(prefix .. 'r', 'session.rename')
+rex.bind(prefix .. 'shift+a', 'client.tab.rename')
+rex.bind(prefix .. 'z', 'pane.zoom')
+rex.bind(prefix .. 'ctrl+a', 'pane.send_key', { key = 'ctrl+a' })
+rex.bind(prefix .. 's', 'session.switch')
+rex.bind(prefix .. 'n', 'client.tab.next')
+rex.bind(prefix .. 'p', 'client.tab.previous')
 rex.bind(prefix .. 'shift+[Backslash]', 'pane.split', { direction = 'right' })
 rex.bind(prefix .. '-', 'pane.split', { direction = 'down' })
 
