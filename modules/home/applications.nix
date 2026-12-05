@@ -4,6 +4,7 @@
       ncdu
       slides
       bat
+      tailscale
     ]
     # macos specific
     ++ lib.optionals stdenv.hostPlatform.isDarwin [
