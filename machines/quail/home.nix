@@ -1,4 +1,8 @@
-{pkgs, ...}: {
+{
+  config,
+  pkgs,
+  ...
+}: {
   home = {
     username = "chris";
     homeDirectory = "/Users/chris";
@@ -13,6 +17,9 @@
     copyApps.enable = true;
   };
 
-  programs.ssh.settings.hydrogen.ForwardAgent = true;
+  programs.ssh.settings = {
+    "*".IdentityAgent = config.sk.home.sshAgent.socketPath;
+    hydrogen.ForwardAgent = true;
+  };
   sk.home.sshAgent.enable = true;
 }
