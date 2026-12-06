@@ -1,6 +1,5 @@
 {
   config,
-  lib,
   pkgs,
   ...
 }: let
@@ -24,27 +23,29 @@ in {
     };
   };
 
-  # Rex forwards per session; the default target is ambiguous with multiple sessions.
-  launchd.agents = lib.genAttrs ["rex-hydrogen-ideation" "rex-hydrogen-misty-mesa"] (name: {
+  # Reuse OpenSSH agent forwarding without a separate login for every Rex session.
+  launchd.agents.rex-hydrogen-agent = {
     enable = true;
     config = {
       ProgramArguments = [
-        (lib.getExe rex)
-        "--server"
-        "ssh://chris@hydrogen"
-        "--autostart=false"
-        "forward"
-        "ssh-agent"
-        "--session"
-        (lib.removePrefix "rex-hydrogen-" name)
-        "--agent"
-        config.sk.home.sshAgent.socketPath
+        "/usr/bin/ssh"
+        # Let sshd's terminal hangup stop the remote sleep on disconnect.
+        "-tt"
+        "-o"
+        "BatchMode=yes"
+        "-o"
+        "ConnectTimeout=10"
+        "chris@hydrogen"
+        ''
+          test -S "$SSH_AUTH_SOCK" || { echo "Hydrogen did not receive an SSH agent socket" >&2; exit 1; }
+          ln -sfnT -- "$SSH_AUTH_SOCK" "''${XDG_RUNTIME_DIR:?}/quail-ssh-agent.sock" && exec sleep infinity
+        ''
       ];
       KeepAlive = true;
-      ThrottleInterval = 30;
-      StandardErrorPath = "${config.home.homeDirectory}/Library/Logs/${name}.log";
+      ThrottleInterval = 300;
+      StandardErrorPath = "${config.home.homeDirectory}/Library/Logs/rex-hydrogen-agent.log";
     };
-  });
+  };
 
   programs.ssh.settings = {
     "*".IdentityAgent = config.sk.home.sshAgent.socketPath;
