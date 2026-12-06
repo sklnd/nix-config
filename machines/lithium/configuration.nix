@@ -5,6 +5,7 @@ in {
     ./hardware-configuration.nix
     ../../modules/services/ssh.nix
     ../../modules/system/locale.nix
+    ../../modules/system/nix.nix
   ];
 
   # This machine loses its local console when kernel modesetting kicks in.
@@ -20,8 +21,6 @@ in {
   };
 
   services.tailscale.enable = true;
-
-  nix.settings.experimental-features = ["nix-command" "flakes"];
 
   users.users.chris = {
     isNormalUser = true;
