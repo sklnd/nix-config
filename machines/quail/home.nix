@@ -24,7 +24,8 @@ in {
     };
   };
 
-  launchd.agents.rex-hydrogen-agent = {
+  # Rex forwards per session; the default target is ambiguous with multiple sessions.
+  launchd.agents = lib.genAttrs ["rex-hydrogen-ideation" "rex-hydrogen-misty-mesa"] (name: {
     enable = true;
     config = {
       ProgramArguments = [
@@ -34,14 +35,16 @@ in {
         "--autostart=false"
         "forward"
         "ssh-agent"
+        "--session"
+        (lib.removePrefix "rex-hydrogen-" name)
         "--agent"
         config.sk.home.sshAgent.socketPath
       ];
       KeepAlive = true;
       ThrottleInterval = 30;
-      StandardErrorPath = "${config.home.homeDirectory}/Library/Logs/rex-hydrogen-agent.log";
+      StandardErrorPath = "${config.home.homeDirectory}/Library/Logs/${name}.log";
     };
-  };
+  });
 
   programs.ssh.settings = {
     "*".IdentityAgent = config.sk.home.sshAgent.socketPath;
