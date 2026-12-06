@@ -3,6 +3,7 @@
 in {
   imports = [
     ./hardware-configuration.nix
+    ../../modules/services/immich.nix
     ../../modules/services/ssh.nix
     ../../modules/system/locale.nix
     ../../modules/system/nix.nix

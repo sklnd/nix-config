@@ -3,6 +3,7 @@ _: let
 in {
   imports = [
     ./hardware-configuration.nix
+    ./tailscale-auth.nix
 
     ../../modules/system/boot-nixos.nix
     ../../modules/system/ip-forwarding.nix
@@ -15,7 +16,6 @@ in {
     ../../modules/services/home-assistant.nix
     # ../../modules/services/prometheus.nix
     ../../modules/services/ssh.nix
-    ../../modules/services/tailscale-services.nix
     ../../modules/services/tempest.nix
     ../../modules/services/the-lounge.nix
     ../../modules/services/xserver.nix

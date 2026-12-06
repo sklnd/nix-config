@@ -1,32 +1,32 @@
 {
+  config,
   lib,
   pkgs,
   ...
 }: let
-  # Each entry becomes https://<name>.<tailnet>.ts.net.
-  upstreams = {
-    grafana = "http://127.0.0.1:3000";
-    homeassistant = "http://127.0.0.1:8123";
-    thelounge = "http://127.0.0.1:9000";
-  };
+  cfg = config.services.tailscale;
+  dependencies = ["tailscaled.service"] ++ lib.optional (cfg.authKeyFile != null) "tailscaled-autoconnect.service";
 in {
-  services.tailscale.authKeyFile = "/etc/secrets/tailscale-authkey";
+  options.services.tailscale.serviceUpstreams = lib.mkOption {
+    type = lib.types.attrsOf lib.types.str;
+    default = {};
+    description = "Local upstream URLs by Tailscale Service name (without the svc: prefix).";
+  };
 
-  systemd.tmpfiles.rules = [
-    "d /etc/secrets 0700 root root -"
-  ];
-
-  systemd.services.tailscale-serve = {
+  config.systemd.services.tailscale-serve = lib.mkIf (cfg.enable && cfg.serviceUpstreams != {}) {
     description = "Advertise Tailscale Services for local servers";
-    after = ["tailscaled.service" "tailscaled-autoconnect.service"];
-    wants = ["tailscaled.service" "tailscaled-autoconnect.service"];
+    after = dependencies;
+    wants = dependencies;
     wantedBy = ["multi-user.target"];
     serviceConfig = {
       Type = "oneshot";
       RemainAfterExit = true;
+      Restart = "on-failure";
+      RestartSec = "10s";
     };
-    script = lib.concatMapStrings (name: ''
-      ${pkgs.tailscale}/bin/tailscale serve --service=svc:${name} --https=443 --yes ${upstreams.${name}}
-    '') (lib.attrNames upstreams);
+    script = lib.concatStrings (lib.mapAttrsToList (name: upstream: ''
+        ${pkgs.tailscale}/bin/tailscale serve --service=${lib.escapeShellArg "svc:${name}"} --https=443 --yes ${lib.escapeShellArg upstream}
+      '')
+      cfg.serviceUpstreams);
   };
 }

@@ -1,4 +1,8 @@
-{pkgs, ...}: let
+{
+  config,
+  pkgs,
+  ...
+}: let
   garageDoors = [
     # Add Door 1 here once it has a Shelly installed.
     {
@@ -41,6 +45,10 @@
     close_cover = pulse "on";
   };
 in {
+  imports = [./tailscale-services.nix];
+
+  services.tailscale.serviceUpstreams.homeassistant = "http://127.0.0.1:${toString (config.services.home-assistant.config.http.server_port or 8123)}";
+
   environment.systemPackages = with pkgs; [
     home-manager
   ];

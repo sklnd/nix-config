@@ -1,4 +1,10 @@
-{config, ...}: {
+{config, ...}: let
+  server = config.services.grafana.settings.server;
+in {
+  imports = [./tailscale-services.nix];
+
+  services.tailscale.serviceUpstreams.grafana = "http://${server.http_addr}:${toString server.http_port}";
+
   services.grafana = {
     enable = true;
 
