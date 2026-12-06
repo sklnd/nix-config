@@ -24,7 +24,8 @@
 
   # Unset all configuration options. This allows you to apply configuration changes without
   # restarting zsh. Edit ~/.p10k.zsh and type `source ~/.p10k.zsh`.
-  unset -m '(POWERLEVEL9K_*|DEFAULT_USER)~POWERLEVEL9K_GITSTATUS_DIR'
+  # Preserve the command supplied by p10k-jj-status when reloading.
+  unset -m '(POWERLEVEL9K_*|DEFAULT_USER)~(POWERLEVEL9K_GITSTATUS_DIR|POWERLEVEL9K_JJ_STATUS_COMMAND)'
 
   # Zsh >= 5.1 is required.
   autoload -Uz is-at-least && is-at-least 5.1 || return
@@ -34,7 +35,7 @@
     # =========================[ Line #1 ]=========================
     os_icon                 # os identifier
     dir                     # current directory
-    vcs                     # git status
+    jj_status               # Jujutsu working-copy status
     # =========================[ Line #2 ]=========================
     newline                 # \n
     prompt_char             # prompt symbol
