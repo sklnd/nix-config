@@ -7,7 +7,7 @@
   cfg = config.sk.home.sshAgent;
 in {
   options.sk.home.sshAgent = {
-    enable = lib.mkEnableOption "using Keyguard as the SSH agent";
+    enable = lib.mkEnableOption "using a custom SSH agent socket";
 
     socketPath = lib.mkOption {
       type = lib.types.str;
