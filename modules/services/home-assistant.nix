@@ -1,5 +1,18 @@
 {pkgs, ...}: let
-  garageDoor = number: reed: relay: let
+  garageDoors = [
+    # Add Door 1 here once it has a Shelly installed.
+    {
+      number = 2;
+      reed = "binary_sensor.garage_garage_door_2_input_100";
+      relay = "switch.garage_garage_door_2";
+    }
+  ];
+
+  garageDoor = {
+    number,
+    reed,
+    relay,
+  }: let
     id = "garage_door_${toString number}";
     pulse = reedState: [
       {
@@ -96,14 +109,47 @@ in {
             }
           ];
         }
+        {
+          id = "garage_door_notification";
+          alias = "Notify when a garage door opens or closes";
+          mode = "queued";
+          triggers =
+            builtins.concatMap ({
+              number,
+              reed,
+              ...
+            }: [
+              {
+                trigger = "state";
+                entity_id = reed;
+                from = "off";
+                to = "on";
+                id = "Garage Door ${toString number} opened";
+              }
+              {
+                trigger = "state";
+                entity_id = reed;
+                from = "on";
+                to = "off";
+                id = "Garage Door ${toString number} closed";
+              }
+            ])
+            garageDoors;
+          actions = [
+            {
+              action = "notify.mobile_app_pixel_10_pro_xl";
+              data = {
+                title = "Garage Door";
+                message = "{{ trigger.id }}.";
+              };
+            }
+          ];
+        }
       ];
 
       template = [
         {
-          cover = [
-            # Add Door 1 here once it has a shelly installed
-            (garageDoor 2 "binary_sensor.garage_garage_door_2_input_100" "switch.garage_garage_door_2")
-          ];
+          cover = map garageDoor garageDoors;
         }
       ];
     };
