@@ -1,8 +1,7 @@
 import json
 import os
-from pathlib import Path
 import subprocess
-
+from pathlib import Path
 
 PLUGIN = Path(__file__).resolve().parents[1] / "config/sketchybar/plugins/aerospace.sh"
 DISPLAYS = [

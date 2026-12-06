@@ -1,10 +1,9 @@
-from pathlib import Path
 import stat
 import subprocess
 import sys
+from pathlib import Path
 
 import pytest
-
 
 SCRIPT = Path(__file__).resolve().parents[1] / "scripts/ensure-ssh-include.py"
 INCLUDE = "Include config.d/50-nix.conf\n"

@@ -1,10 +1,10 @@
-from glob import translate
 import os
-from pathlib import Path
 import re
 import shlex
 import stat
 import sys
+from glob import translate
+from pathlib import Path
 from tempfile import NamedTemporaryFile
 
 
