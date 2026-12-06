@@ -22,6 +22,7 @@ in {
     ../../modules/services/xserver.nix
 
     ../../modules/hardware/bluetooth.nix
+    ../../modules/hardware/ups.nix
   ];
 
   networking = {

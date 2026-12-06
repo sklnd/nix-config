@@ -48,6 +48,7 @@ in {
       "hue"
       "isal"
       "met"
+      "nut"
       "radio_browser"
       "shelly"
       "shopping_list"
@@ -74,6 +75,28 @@ in {
       # Includes dependencies for a basic setup
       # https://www.home-assistant.io/integrations/default_config/
       default_config = {};
+
+      automation = [
+        {
+          id = "office_apc_on_battery";
+          alias = "Office UPS switched to battery";
+          triggers = [
+            {
+              trigger = "template";
+              value_template = "{{ 'OB' in states('sensor.office_apc_status_data').split() }}";
+            }
+          ];
+          actions = [
+            {
+              action = "notify.mobile_app_pixel_10_pro_xl";
+              data = {
+                title = "Power outage";
+                message = "The office UPS switched to battery power.";
+              };
+            }
+          ];
+        }
+      ];
 
       template = [
         {
