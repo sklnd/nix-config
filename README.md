@@ -28,19 +28,3 @@ just home
 A formatter is included using treefmt and nixfmt for nix files. To run:
 ```bash
 just format
-```
-
-## Python checks
-
-`just lint` runs Ruff, and `just typecheck` runs ty on `scripts/` and `tests/`.
-Both use `uv.lock`; refresh them with `uv lock --upgrade-package ty --upgrade-package ruff`.
-
-The Tempest exporter is a standalone uv script:
-
-```bash
-uv run --script scripts/tempest_exporter.py 9108 /tmp/tempest-test.sqlite3
-```
-
-It listens on UDP 50222, so don't run a second copy alongside the Hydrogen
-service. The NixOS service uses Nix-provided Python and Pydantic instead, so it
-can restart without fetching anything from PyPI.
