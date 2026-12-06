@@ -6,7 +6,7 @@
 }: let
   cfg = config.sk.home.sshAgent;
   p10kJjStatus = pkgs.fetchurl {
-    url = "https://raw.githubusercontent.com/sklnd/p10k-jj-status/8b6ed3b5da6fc67c1af094510972a32788686c9e/p10k-jj-status.plugin.zsh";
+    url = "https://raw.githubusercontent.com/sklnd/p10k-jj-status/main/p10k-jj-status.plugin.zsh";
     hash = "sha256-rsJgBU72vKol7iUiDy3QkIZghLej1kBla3/2uTRQ8Uk=";
   };
 in {
