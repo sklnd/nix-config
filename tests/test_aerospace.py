@@ -26,7 +26,7 @@ sketchybar() {
     esac
 }
 export -f aerospace sketchybar
-exec /bin/bash "$1" 3>&1
+exec bash "$1" 3>&1
 """
 
 
@@ -34,7 +34,7 @@ def refresh(
     workspaces: str, displays: object = DISPLAYS, workspace_status: int = 0,
 ) -> dict[str, dict[str, str]]:
     result = subprocess.run(
-        ["/bin/bash", "-c", MOCKS, "test", str(PLUGIN)],
+        ["bash", "-c", MOCKS, "test", str(PLUGIN)],
         env={
             **os.environ,
             "FOCUSED": "b",

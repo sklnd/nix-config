@@ -14,7 +14,7 @@ source "$1"
 
 def update(status: object, exit_code: int = 0) -> list[str]:
     result = subprocess.run(
-        ["/bin/bash", "-c", MOCKS, "test", str(PLUGIN)],
+        ["bash", "-c", MOCKS, "test", str(PLUGIN)],
         env={
             **os.environ, "NAME": "tailscale", "TEST_STATUS": json.dumps(status),
             "TEST_EXIT_CODE": str(exit_code),

@@ -25,7 +25,7 @@ source "$1"
 
 def update(interface: str, ssid: str = "Home network", ipv6: str = "", sender: str = "routine") -> list[str]:
     result = subprocess.run(
-        ["/bin/bash", "-c", MOCKS, "test", str(PLUGIN)],
+        ["bash", "-c", MOCKS, "test", str(PLUGIN)],
         env={
             **os.environ, "NAME": "wifi", "SENDER": sender,
             "TEST_INTERFACE": interface, "TEST_IPV6_INTERFACE": ipv6, "TEST_SSID": ssid,

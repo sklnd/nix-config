@@ -13,9 +13,6 @@ I'm using a flake to define the configuration organization, which then splinters
 ## Usage
 Install the repo's tools with `mise install`. 
 
-
-Tasks use [just](https://just.systems/);
-
 System configurations are matched on hostname.
 The default recipe switches the system configuration:
 ```bash
