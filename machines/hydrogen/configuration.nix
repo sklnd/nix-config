@@ -17,13 +17,20 @@ in {
     # ../../modules/services/prometheus.nix
     ../../modules/services/ssh.nix
     ../../modules/services/tailscale-services.nix
+    ../../modules/services/tempest.nix
     ../../modules/services/the-lounge.nix
     ../../modules/services/xserver.nix
 
     ../../modules/hardware/bluetooth.nix
   ];
 
-  networking.hostName = machineDefs.hostname;
+  networking = {
+    hostName = machineDefs.hostname;
+    firewall.interfaces = {
+      enp1s0.allowedUDPPorts = [50222];
+      wlo1.allowedUDPPorts = [50222];
+    };
+  };
 
   # Start the personal Rex service at boot and keep it running after logout.
   users.users.chris.linger = true;

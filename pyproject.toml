@@ -4,7 +4,8 @@ version = "0.1.0"
 requires-python = ">=3.14"
 
 [dependency-groups]
-dev = ["pytest>=9.0", "ty"]
+dev = ["pydantic>=2.13,<3", "pytest>=9.0", "ruff", "ty"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["."]

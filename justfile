@@ -40,12 +40,13 @@ fmt-check:
 lint:
     statix check .
     deadnix --fail .
+    uv run --locked ruff check scripts tests
 
 typecheck:
-    uv run ty check tests
+    uv run --locked ty check scripts tests
 
 test:
-    uv run pytest
+    uv run --locked pytest
 
 eval-check:
     nix eval --no-write-lock-file --json '.#darwinConfigurations' \
