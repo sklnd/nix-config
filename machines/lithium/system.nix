@@ -1,0 +1,4 @@
+_: {
+  hostPlatform = "x86_64-linux";
+  hostname = "lithium";
+}

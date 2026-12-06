@@ -113,8 +113,8 @@ def stop(process: subprocess.Popen) -> None:
             process.wait()
 
 
-def watch(executable: str, agent: str) -> None:
-    rex = [executable, "-S", "ssh://hydrogen"]
+def watch(executable: str, agent: str, host: str) -> None:
+    rex = [executable, "-S", f"ssh://{host}"]
     clients: dict[str, set[str]] = {}
     forwards: dict[str, subprocess.Popen] = {}
 

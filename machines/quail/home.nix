@@ -21,20 +21,22 @@ in {
     copyApps.enable = true;
   };
 
-  launchd.agents.rex-hydrogen-forward = {
-    enable = true;
-    config = {
-      ProgramArguments = [
-        (lib.getExe python)
-        "${../../scripts/rex_hydrogen_agent.py}"
-        (lib.getExe rex)
-        config.sk.home.sshAgent.socketPath
-      ];
-      KeepAlive = true;
-      ThrottleInterval = 30;
-      StandardErrorPath = "${config.home.homeDirectory}/Library/Logs/rex-hydrogen-forward.log";
-    };
-  };
+  launchd.agents = lib.listToAttrs (map (host:
+    lib.nameValuePair "rex-${host}-forward" {
+      enable = true;
+      config = {
+        ProgramArguments = [
+          (lib.getExe python)
+          "${../../scripts/rex_ssh_agent.py}"
+          (lib.getExe rex)
+          config.sk.home.sshAgent.socketPath
+          host
+        ];
+        KeepAlive = true;
+        ThrottleInterval = 30;
+        StandardErrorPath = "${config.home.homeDirectory}/Library/Logs/rex-${host}-forward.log";
+      };
+    }) ["hydrogen" "lithium"]);
 
   programs.ssh.settings = {
     "*".IdentityAgent = config.sk.home.sshAgent.socketPath;

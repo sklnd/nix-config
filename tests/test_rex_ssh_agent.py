@@ -5,14 +5,15 @@ from unittest.mock import MagicMock
 import pytest
 from pydantic import ValidationError
 
-from scripts import rex_hydrogen_agent
+from scripts import rex_ssh_agent
 
 
 def envelope(kind, **payload):
     return {"type": kind, "payload": payload}
 
 
-def test_forward_only_while_quail_is_attached(monkeypatch):
+@pytest.mark.parametrize("host", ["hydrogen", "lithium"])
+def test_forward_only_while_quail_is_attached(monkeypatch, host):
     quail = {
         "client_id": "client:quail",
         "info": {"kind": "app", "platform": "macos", "label": "Quail"},
@@ -48,25 +49,31 @@ def test_forward_only_while_quail_is_attached(monkeypatch):
     for process in forwards:
         process.poll.return_value = None
     spawn = MagicMock(side_effect=[listener, *forwards])
-    monkeypatch.setattr(rex_hydrogen_agent.subprocess, "Popen", spawn)
+    monkeypatch.setattr(rex_ssh_agent.subprocess, "Popen", spawn)
     monkeypatch.setattr(
-        rex_hydrogen_agent.subprocess,
+        rex_ssh_agent.subprocess,
         "check_output",
         lambda *args, **kwargs: json.dumps({"clients": [quail, other]}),
     )
 
-    rex_hydrogen_agent.watch("rex", "/path/to/bitwarden.sock")
+    rex_ssh_agent.watch("rex", "/path/to/bitwarden.sock", host)
 
     command = [
         "rex",
         "-S",
-        "ssh://hydrogen",
+        f"ssh://{host}",
         "forward",
         "ssh-agent",
         "-s",
         "session:work",
         "--agent",
         "/path/to/bitwarden.sock",
+    ]
+    assert spawn.call_args_list[0].args[0] == [
+        *command[:3],
+        "events",
+        "--all",
+        "--json",
     ]
     assert [call.args[0] for call in spawn.call_args_list[1:]] == [command] * 3
     for process in [listener, *forwards]:
@@ -75,10 +82,10 @@ def test_forward_only_while_quail_is_attached(monkeypatch):
 
 def test_unknown_events_are_ignored_but_malformed_attachments_are_rejected():
     clients = {"client:quail": set()}
-    unknown = rex_hydrogen_agent.Event(type="future_event")
-    assert not rex_hydrogen_agent.update_clients(clients, unknown)
+    unknown = rex_ssh_agent.Event(type="future_event")
+    assert not rex_ssh_agent.update_clients(clients, unknown)
 
-    malformed = rex_hydrogen_agent.Event.model_validate(
+    malformed = rex_ssh_agent.Event.model_validate(
         envelope(
             "session_event",
             session_id="session:work",
@@ -86,6 +93,6 @@ def test_unknown_events_are_ignored_but_malformed_attachments_are_rejected():
         )
     )
     with pytest.raises(ValidationError, match="client_id"):
-        rex_hydrogen_agent.update_clients(clients, malformed)
+        rex_ssh_agent.update_clients(clients, malformed)
 
     assert clients == {"client:quail": set()}

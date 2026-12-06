@@ -112,6 +112,7 @@
       hydrogen = buildNixosSystemConfig hostConfigurations.hydrogen;
       helium = buildNixosSystemConfig hostConfigurations.helium;
       grouse = buildNixosSystemConfig hostConfigurations.grouse;
+      lithium = buildNixosSystemConfig hostConfigurations.lithium;
     };
 
     darwinConfigurations = {
@@ -127,6 +128,11 @@
       "chris@helium" = buildHomeConfig {
         host = hostConfigurations.helium;
         gui = false;
+      };
+      "chris@lithium" = buildHomeConfig {
+        host = hostConfigurations.lithium;
+        gui = false;
+        extraModules = [rex.homeManagerModules.default];
       };
       "chris@grouse" = buildHomeConfig {
         host = hostConfigurations.grouse;
