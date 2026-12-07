@@ -13,7 +13,6 @@ in {
 
     ../../modules/services/grafana.nix
     ../../modules/services/home-assistant.nix
-    ../../modules/services/plex.nix
     # ../../modules/services/prometheus.nix
     ../../modules/services/ssh.nix
     ../../modules/services/tailscale-services.nix
