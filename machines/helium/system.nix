@@ -1,4 +1,4 @@
 _: {
-  hostPlatform = "aarch64-linux";
+  hostPlatform = "x86_64-linux";
   hostname = "helium";
 }

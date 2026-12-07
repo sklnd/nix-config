@@ -3,48 +3,32 @@
 in {
   imports = [
     ./hardware-configuration.nix
-    ../../modules/system/locale.nix
     ../../modules/services/ssh.nix
+    ../../modules/system/boot-nixos.nix
+    ../../modules/system/locale.nix
+    ../../modules/system/nix.nix
   ];
-  nix.settings.experimental-features = [
-    "nix-command"
-    "flakes"
-  ];
-  programs.zsh.enable = true;
 
-  # Bootloader.
-  boot.loader.systemd-boot.enable = true;
-  boot.loader.efi.canTouchEfiVariables = true;
+  networking = {
+    hostName = machineDefs.hostname;
+    networkmanager.enable = true;
+  };
 
-  networking.hostName = machineDefs.hostname;
-  networking.networkmanager.enable = true;
-  services = {
-    # Configure keymap in X11
-    xserver.xkb = {
-      layout = "us";
-      variant = "";
-    };
-    tailscale.enable = true;
+  services.tailscale.enable = true;
+
+  # Mount the existing whole-disk filesystem; don't boot normally without it.
+  fileSystems."/data" = {
+    device = "/dev/disk/by-uuid/30cff9ae-d213-4eab-9318-6d1acd3fdd60";
+    fsType = "ext4";
   };
 
   users.users.chris = {
     isNormalUser = true;
     description = "Chris Skalenda";
-    extraGroups = [
-      "networkmanager"
-      "wheel"
-    ];
+    extraGroups = ["networkmanager" "wheel"];
     shell = pkgs.zsh;
+    linger = true;
   };
 
-  # Allow unfree packages
-  nixpkgs.config.allowUnfree = true;
-
-  environment.systemPackages = with pkgs; [
-    vim
-    home-manager
-    gnumake
-  ];
-
-  system.stateVersion = "24.11";
+  system.stateVersion = "26.11";
 }
