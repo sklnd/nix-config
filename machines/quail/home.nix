@@ -36,7 +36,7 @@ in {
         ThrottleInterval = 30;
         StandardErrorPath = "${config.home.homeDirectory}/Library/Logs/rex-${host}-forward.log";
       };
-    }) ["hydrogen" "lithium"]);
+    }) ["helium" "hydrogen" "lithium"]);
 
   programs.ssh.settings = {
     "*".IdentityAgent = config.sk.home.sshAgent.socketPath;

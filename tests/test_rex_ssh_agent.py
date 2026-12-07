@@ -12,7 +12,7 @@ def envelope(kind, **payload):
     return {"type": kind, "payload": payload}
 
 
-@pytest.mark.parametrize("host", ["hydrogen", "lithium"])
+@pytest.mark.parametrize("host", ["helium", "hydrogen", "lithium"])
 def test_forward_only_while_quail_is_attached(monkeypatch, host):
     quail = {
         "client_id": "client:quail",
