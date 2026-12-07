@@ -74,6 +74,7 @@ in {
             node = "26";
             uv = "0.13";
             python = "3.15";
+            just = "latest";
           };
           settings.pipx.uvx = true;
         };
