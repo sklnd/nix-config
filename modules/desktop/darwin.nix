@@ -21,6 +21,7 @@ in {
     jankyborders
     secretive
     snd-ctl
+    vlc-bin
   ];
 
   services = {
