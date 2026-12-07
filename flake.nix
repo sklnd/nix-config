@@ -128,6 +128,7 @@
       "chris@helium" = buildHomeConfig {
         host = hostConfigurations.helium;
         gui = false;
+        extraModules = [rex.homeManagerModules.default];
       };
       "chris@lithium" = buildHomeConfig {
         host = hostConfigurations.lithium;
