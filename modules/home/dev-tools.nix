@@ -64,6 +64,7 @@ in {
       direnv.enable = true;
       mise = {
         enable = true;
+        package = pkgs.callPackage ../../pkgs/vendored/mise.nix {};
         globalConfig = {
           settings = {
             experimental = true;

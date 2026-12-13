@@ -150,7 +150,8 @@
     };
 
     packages = nixpkgs.lib.genAttrs ["aarch64-darwin" "x86_64-darwin" "aarch64-linux" "x86_64-linux"] (system:
-      nixpkgs.lib.optionalAttrs (builtins.elem system ["aarch64-darwin" "x86_64-darwin"]) {
+      {mise = nixpkgs.legacyPackages.${system}.callPackage ./pkgs/vendored/mise.nix {};}
+      // nixpkgs.lib.optionalAttrs (builtins.elem system ["aarch64-darwin" "x86_64-darwin"]) {
         snd-ctl = nixpkgs.legacyPackages.${system}.callPackage ./pkgs/snd-ctl.nix {};
         keyguard = nixpkgs.legacyPackages.${system}.callPackage ./pkgs/keyguard.nix {};
         rex-terminal = nixpkgs.legacyPackages.${system}.callPackage ./pkgs/vendored/rex-terminal.nix {};
