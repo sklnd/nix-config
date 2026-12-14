@@ -204,21 +204,21 @@ alt-shift-l = ['join-with right', 'mode main']
 
 [workspace-to-monitor-force-assignment]
     # left
-    c = ['DELL U2719DX \(1\)', 'built-in'] # chats
-    1 = ['DELL U2719DX \(1\)', 'built-in']
-    2 = ['DELL U2719DX \(1\)', 'built-in']
-    3 = ['DELL U2719DX \(1\)', 'built-in']
+    c = ['DELL U2719DX \(1\)', 'DELL S2721DS \(1\)', 'built-in'] # chats
+    1 = ['DELL U2719DX \(1\)', 'DELL S2721DS \(1\)', 'built-in']
+    2 = ['DELL U2719DX \(1\)', 'DELL S2721DS \(1\)', 'built-in']
+    3 = ['DELL U2719DX \(1\)', 'DELL S2721DS \(1\)', 'built-in']
 
     # Center
-    b = ['DELL S2722DC', 'built-in'] # browser
-    v = ['DELL S2722DC', 'built-in'] # vscode
-    4 = ['DELL S2722DC', 'built-in']
-    5 = ['DELL S2722DC', 'built-in']
-    6 = ['DELL S2722DC', 'built-in']
+    b = ['DELL S2722DC', 'DELL S2721DS \(2\)', 'built-in'] # browser
+    v = ['DELL S2722DC', 'DELL S2721DS \(2\)', 'built-in'] # vscode
+    4 = ['DELL S2722DC', 'DELL S2721DS \(2\)', 'built-in']
+    5 = ['DELL S2722DC', 'DELL S2721DS \(2\)', 'built-in']
+    6 = ['DELL S2722DC', 'DELL S2721DS \(2\)', 'built-in']
 
     # Right
-    m = ['DELL U2719DX \(2\)', 'built-in'] # music
-    t = ['DELL U2719DX \(2\)', 'built-in'] # terminal
-    7 = ['DELL U2719DX \(2\)', 'built-in']
-    8 = ['DELL U2719DX \(2\)', 'built-in']
-    9 = ['DELL U2719DX \(2\)', 'built-in']
+    m = ['DELL U2719DX \(2\)', 'DELL S2721DS \(1\)', 'built-in'] # music
+    t = ['DELL U2719DX \(2\)', 'DELL S2721DS \(1\)', 'built-in'] # terminal
+    7 = ['DELL U2719DX \(2\)', 'DELL S2721DS \(1\)', 'built-in']
+    8 = ['DELL U2719DX \(2\)', 'DELL S2721DS \(1\)', 'built-in']
+    9 = ['DELL U2719DX \(2\)', 'DELL S2721DS \(1\)', 'built-in']
