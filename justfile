@@ -14,6 +14,10 @@ rex-font:
 sketchybar: nix
     sketchybar --reload
 
+[macos]
+restart-aerospace:
+    launchctl kickstart -k "gui/$(id -u)/org.nixos.aerospace"
+
 [linux]
 nix:
     nixos-rebuild switch --sudo --flake .# --impure
