@@ -15,49 +15,50 @@ in {
   };
 
   config = {
-    home.packages = with pkgs;
-    with llm-agents.packages.${pkgs.stdenv.hostPlatform.system};
-      [
-        aws-vault
-        delta
-        difftastic
-        doctl
-        hub
-        jq
-        jre
-        (mycli.overrideAttrs (old: {
-          # shortcut: relax the 3.23.x pin until nixpkgs fixes mycli's dependency constraint.
-          pythonRelaxDeps = (old.pythonRelaxDeps or []) ++ ["pycryptodomex"];
-        }))
-        neovim-remote
-        ngrok
-        postgresql
-        rustup
-        stylua
-        tig
-        tilt
-        tokei
+    home.packages =
+      with pkgs;
+      with llm-agents.packages.${pkgs.stdenv.hostPlatform.system};
+        [
+          aws-vault
+          delta
+          difftastic
+          doctl
+          hub
+          jq
+          jre
+          (mycli.overrideAttrs (old: {
+            # shortcut: relax the 3.23.x pin until nixpkgs fixes mycli's dependency constraint.
+            pythonRelaxDeps = (old.pythonRelaxDeps or []) ++ ["pycryptodomex"];
+          }))
+          neovim-remote
+          ngrok
+          postgresql
+          rustup
+          stylua
+          tig
+          tilt
+          tokei
 
-        (pkgs.callPackage ../../pkgs/vendored/plannotator.nix {})
-      ]
-      ++ lib.optionals cfg.installCommonPackages [
-        autoconf
-        automake
-        bison
-        cmake
-        fd
-        gh
-        grpcurl
-        libtool
-        pkg-config
-        ripgrep
-        shfmt
-        yq
-        xz
-      ]
-      ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [
-        gcc # Darwin uses Xcode's tools.
-      ];
+          (pkgs.callPackage ../../pkgs/vendored/plannotator.nix {})
+        ]
+        ++ lib.optionals cfg.installCommonPackages [
+          autoconf
+          automake
+          bison
+          cmake
+          fd
+          gh
+          grpcurl
+          libtool
+          pkg-config
+          ripgrep
+          shfmt
+          yq
+          xz
+        ]
+        ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [
+          gcc # Darwin uses Xcode's tools.
+        ];
 
     programs = {
       awscli.enable = true;
@@ -73,7 +74,7 @@ in {
           };
           tools = {
             node = "26";
-            uv = "0.13";
+            uv = "0.14";
             python = "3.15";
             just = "latest";
           };
