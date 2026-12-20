@@ -1,5 +1,5 @@
 [tools]
-just = "1.59.0"
+just = "1"
 python = "3.14"
 uv = "0.13"
 
