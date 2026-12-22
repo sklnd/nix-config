@@ -15,10 +15,6 @@ in {
 
     socketPath = lib.mkOption {
       type = lib.types.str;
-      default =
-        if pkgs.stdenv.hostPlatform.isLinux
-        then "$XDG_RUNTIME_DIR/keyguard-ssh-agent.sock"
-        else "${config.home.homeDirectory}/.keyguard/ssh-agent.sock";
       description = "Path to the SSH agent socket exported as SSH_AUTH_SOCK.";
     };
   };

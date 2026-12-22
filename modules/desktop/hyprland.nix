@@ -7,8 +7,6 @@
 
   environment.systemPackages = with pkgs; [
     rofi
-    waybar
-    hyprpanel
     hyprlock
     hypridle
     playerctl

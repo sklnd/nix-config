@@ -3,6 +3,7 @@
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs";
+    nixos-apple-silicon.url = "github:nix-community/nixos-apple-silicon";
     # shortcut: pin tmux until a newer release fixes the split-pane redraw regression.
     nixpkgs-tmux.url = "github:NixOS/nixpkgs/3d5072d4576db81df6e1c7fc23eadec306677491";
     home-manager = {
@@ -27,6 +28,7 @@
 
   outputs = {
     nixpkgs,
+    nixos-apple-silicon,
     nixpkgs-tmux,
     home-manager,
     nix-darwin,
@@ -55,17 +57,27 @@
       }) (builtins.attrNames (builtins.readDir ./machines))
     );
 
+    # Use the NixOS revision tested by the Asahi maintainers, only on grouse.
+    grouseHost =
+      hostConfigurations.grouse
+      // {
+        nixpkgs = nixos-apple-silicon.inputs.nixpkgs;
+        extraModules = [nixos-apple-silicon.nixosModules.default];
+      };
+
     # Helper to build nixos or darwin configurations
     buildNixosSystemConfig = host:
-      nixpkgs.lib.nixosSystem {
+      (host.nixpkgs or nixpkgs).lib.nixosSystem {
         system = host.hostPlatform;
         specialArgs = {inherit nvim host;};
-        modules = [
-          host.configuration
-          ./modules/system-common.nix
-          ./modules/nvim.nix
-          {nixpkgs.overlays = [customPackages];}
-        ];
+        modules =
+          [
+            host.configuration
+            ./modules/system-common.nix
+            ./modules/nvim.nix
+            {nixpkgs.overlays = [customPackages];}
+          ]
+          ++ (host.extraModules or []);
       };
     buildDarwinSystemConfig = {
       host,
@@ -90,7 +102,7 @@
       extraModules ? [],
     }:
       home-manager.lib.homeManagerConfiguration {
-        pkgs = nixpkgs.legacyPackages.${host.hostPlatform};
+        pkgs = (host.nixpkgs or nixpkgs).legacyPackages.${host.hostPlatform};
         extraSpecialArgs = {inherit nvim host llm-agents pi-agent nixpkgs-tmux;};
         modules =
           [
@@ -111,7 +123,7 @@
     nixosConfigurations = {
       hydrogen = buildNixosSystemConfig hostConfigurations.hydrogen;
       helium = buildNixosSystemConfig hostConfigurations.helium;
-      grouse = buildNixosSystemConfig hostConfigurations.grouse;
+      grouse = buildNixosSystemConfig grouseHost;
       lithium = buildNixosSystemConfig hostConfigurations.lithium;
     };
 
@@ -136,7 +148,7 @@
         extraModules = [rex.homeManagerModules.default];
       };
       "chris@grouse" = buildHomeConfig {
-        host = hostConfigurations.grouse;
+        host = grouseHost;
         gui = true;
       };
       "chris@quail" = buildHomeConfig {
@@ -153,7 +165,6 @@
       {mise = nixpkgs.legacyPackages.${system}.callPackage ./pkgs/vendored/mise.nix {};}
       // nixpkgs.lib.optionalAttrs (builtins.elem system ["aarch64-darwin" "x86_64-darwin"]) {
         snd-ctl = nixpkgs.legacyPackages.${system}.callPackage ./pkgs/snd-ctl.nix {};
-        keyguard = nixpkgs.legacyPackages.${system}.callPackage ./pkgs/keyguard.nix {};
         rex-terminal = nixpkgs.legacyPackages.${system}.callPackage ./pkgs/vendored/rex-terminal.nix {};
       });
   };

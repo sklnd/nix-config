@@ -1,10 +1,10 @@
 {pkgs, ...}: {
   home.packages = with pkgs;
     [
-      ncdu
-      slides
       bat
       btop
+      ncdu
+      slides
       tailscale
     ]
     # macos specific

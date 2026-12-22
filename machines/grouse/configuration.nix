@@ -3,7 +3,6 @@
 in {
   imports = [
     ./hardware-configuration.nix
-    ./apple-silicon-support
     ../../modules/desktop/hyprland.nix
     ../../modules/desktop/gnome.nix
 
@@ -36,6 +35,7 @@ in {
     };
   };
 
+  hardware.asahi.enable = true;
   networking.hostName = machineDefs.hostname;
 
   # systemd.targets.sleep.enable = true;
@@ -44,10 +44,7 @@ in {
   # systemd.targets.hybrid-sleep.enable = true;
 
   services = {
-    dbus.packages = [
-      pkgs.gnome-keyring
-      pkgs.gcr
-    ];
+    gnome.gcr-ssh-agent.enable = false;
 
     # Force systemd to suspend when lid is closed
     # logind = {
