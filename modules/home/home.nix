@@ -19,6 +19,7 @@ in {
     shellAliases = {
       ls = "ls --color";
       cat = "bat";
+      top = "btop";
     };
   };
 

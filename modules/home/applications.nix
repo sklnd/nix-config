@@ -4,6 +4,7 @@
       ncdu
       slides
       bat
+      btop
       tailscale
     ]
     # macos specific
