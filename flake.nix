@@ -24,6 +24,7 @@
       inputs.llm-agents.follows = "llm-agents";
     };
     rex.url = "https://pkgs.superlogical.com/rex/nix/stable.tar.gz";
+    rex-rune.url = "github:shuv1337/rex-rune/v0.23.1";
   };
 
   outputs = {
@@ -36,6 +37,7 @@
     llm-agents,
     pi-agent,
     rex,
+    rex-rune,
     ...
   }: let
     # Custom packages overlay
@@ -150,6 +152,10 @@
       "chris@grouse" = buildHomeConfig {
         host = grouseHost;
         gui = true;
+        extraModules = [
+          rex.homeManagerModules.default
+          {home.packages = [rex-rune.packages.${grouseHost.hostPlatform}.rex-rune];}
+        ];
       };
       "chris@quail" = buildHomeConfig {
         host = hostConfigurations.quail;
