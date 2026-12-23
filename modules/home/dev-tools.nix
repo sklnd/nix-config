@@ -35,6 +35,7 @@ in {
           postgresql
           rustup
           stylua
+          t3code
           tig
           tilt
           tokei
