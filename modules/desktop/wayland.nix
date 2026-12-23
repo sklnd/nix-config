@@ -6,15 +6,13 @@
   };
 
   environment.systemPackages = with pkgs; [
-    rofi
-    hyprlock
-    hypridle
+    noctalia
     playerctl
     bibata-cursors
+    wl-clipboard
   ];
 
   security.pam.services = {
     hyprland.enableGnomeKeyring = true;
-    hyprlock.enableGnomeKeyring = true;
   };
 }

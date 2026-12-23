@@ -3,7 +3,7 @@
 in {
   imports = [
     ./hardware-configuration.nix
-    ../../modules/desktop/hyprland.nix
+    ../../modules/desktop/wayland.nix
     ../../modules/desktop/gnome.nix
 
     ../../modules/system/boot-asahi.nix

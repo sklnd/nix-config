@@ -6,13 +6,11 @@
   home = {
     username = "chris";
     homeDirectory = "/home/chris";
-    packages = with pkgs; [bitwarden-desktop noctalia];
+    packages = with pkgs; [bitwarden-desktop];
   };
 
   xdg.configFile = {
     "hypr/hyprland.lua".source = ../../config/hypr/hyprland.lua;
-    "hypr/hyprlock.conf".source = ../../config/hypr/hyprlock.conf;
-    "hypr/hypridle.conf".source = ../../config/hypr/hypridle.conf;
   };
 
   programs.ssh.settings."*".IdentityAgent = config.sk.home.sshAgent.socketPath;
