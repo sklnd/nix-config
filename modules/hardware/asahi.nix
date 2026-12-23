@@ -1,7 +1,9 @@
 # Configuration necessary for MBP hardware
 {pkgs, ...}: {
-  # F keys active by default, fn to use alt function
   boot = {
+    kernelParams = ["appledrm.show_notch=1"];
+
+    # F keys active by default, fn to use alt function
     extraModprobeConfig = ''
       options hid_apple fnmode=2
     '';

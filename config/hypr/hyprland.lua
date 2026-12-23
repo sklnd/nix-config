@@ -6,7 +6,7 @@ local nav_border = { colors = { 'rgba(ff9500ee)', 'rgba(ffcc00ee)' }, angle = 45
 -- Left Dell, center Dell, then laptop.
 hl.monitor({ output = 'DVI-I-1', mode = '2560x1440@60', position = '0x0', scale = 1 })
 hl.monitor({ output = 'DVI-I-2', mode = '2560x1440@60', position = '2560x0', scale = 1 })
-hl.monitor({ output = 'eDP-1', mode = '3024x1890@60', position = '5120x0', scale = 2 })
+hl.monitor({ output = 'eDP-1', mode = '3024x1964@60', position = '5120x0', scale = 2 })
 hl.monitor({ output = '', mode = 'preferred', position = 'auto', scale = 'auto' })
 
 hl.env('XCURSOR_SIZE', '24')
