@@ -11,14 +11,12 @@ hl.monitor({ output = '', mode = 'preferred', position = 'auto', scale = 'auto' 
 
 hl.env('XCURSOR_SIZE', '24')
 hl.env('HYPRCURSOR_SIZE', '24')
-hl.env('SSH_AUTH_SOCK', os.getenv('HOME') .. '/.bitwarden-ssh-agent.sock')
 
 hl.on('hyprland.start', function()
     hl.exec_cmd('noctalia')
     hl.exec_cmd('tailscale systray')
     hl.exec_cmd('hyprctl setcursor Bibata-Modern-Ice 24')
     hl.exec_cmd('gnome-keyring-daemon --start --components=secrets,pkcs11')
-    hl.exec_cmd('dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP SSH_AUTH_SOCK')
 end)
 
 hl.config({
