@@ -38,6 +38,11 @@
           auto-track-created-bookmarks = "*";
         };
         aliases = {
+          sync = [
+            "git"
+            "fetch"
+            "--all-remoates"
+          ];
           tug = [
             "bookmark"
             "move"
