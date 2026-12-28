@@ -41,7 +41,7 @@
           sync = [
             "git"
             "fetch"
-            "--all-remoates"
+            "--all-remotes"
           ];
           tug = [
             "bookmark"
