@@ -23,7 +23,6 @@ in {
           delta
           difftastic
           doctl
-          hub
           jq
           jre
           (mycli.overrideAttrs (old: {
