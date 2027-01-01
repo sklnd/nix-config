@@ -3,6 +3,7 @@
 in {
   imports = [
     ./hardware-configuration.nix
+    ../../modules/services/jellyfin.nix
     ../../modules/services/ssh.nix
     ../../modules/system/boot-nixos.nix
     ../../modules/system/locale.nix
