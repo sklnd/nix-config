@@ -14,6 +14,8 @@ in {
       pkgs.bitwarden-desktop
       rex
     ];
+
+    sessionVariables.SOPS_AGE_KEY_FILE = "${config.home.homeDirectory}/.config/sops/age/keys.txt";
   };
 
   targets.darwin = {
