@@ -64,7 +64,11 @@ in {
       direnv.enable = true;
       mise = {
         enable = true;
-        package = pkgs.callPackage ../../pkgs/vendored/mise.nix {};
+        # shortcut: use the vendored release on Darwin until nixpkgs includes the tool verification fix.
+        package =
+          if pkgs.stdenv.hostPlatform.isDarwin
+          then pkgs.callPackage ../../pkgs/vendored/mise.nix {}
+          else pkgs.mise;
         globalConfig = {
           settings = {
             experimental = true;

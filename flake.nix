@@ -167,8 +167,15 @@
       inherit buildDarwinSystemConfig buildHomeConfig;
     };
 
-    packages = nixpkgs.lib.genAttrs ["aarch64-darwin" "x86_64-darwin" "aarch64-linux" "x86_64-linux"] (system:
-      {mise = nixpkgs.legacyPackages.${system}.callPackage ./pkgs/vendored/mise.nix {};}
+    packages = nixpkgs.lib.genAttrs ["aarch64-darwin" "x86_64-darwin" "aarch64-linux" "x86_64-linux"] (system: let
+      pkgs = nixpkgs.legacyPackages.${system};
+    in
+      {
+        mise =
+          if pkgs.stdenv.hostPlatform.isDarwin
+          then pkgs.callPackage ./pkgs/vendored/mise.nix {}
+          else pkgs.mise;
+      }
       // nixpkgs.lib.optionalAttrs (builtins.elem system ["aarch64-darwin" "x86_64-darwin"]) {
         snd-ctl = nixpkgs.legacyPackages.${system}.callPackage ./pkgs/snd-ctl.nix {};
         rex-terminal = nixpkgs.legacyPackages.${system}.callPackage ./pkgs/vendored/rex-terminal.nix {};
