@@ -25,6 +25,10 @@
     };
     rex.url = "https://pkgs.superlogical.com/rex/nix/stable.tar.gz";
     rex-rune.url = "github:shuv1337/rex-rune/v0.23.1";
+    sops-nix = {
+      url = "github:Mic92/sops-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = {
@@ -38,6 +42,7 @@
     pi-agent,
     rex,
     rex-rune,
+    sops-nix,
     ...
   }: let
     # Custom packages overlay
@@ -77,6 +82,8 @@
             host.configuration
             ./modules/system-common.nix
             ./modules/nvim.nix
+            ./modules/system/secrets.nix
+            sops-nix.nixosModules.sops
             {nixpkgs.overlays = [customPackages];}
           ]
           ++ (host.extraModules or []);

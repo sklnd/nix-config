@@ -17,11 +17,13 @@ in {
     environment.systemPackages = with pkgs;
       [home-manager]
       ++ lib.optionals cfg.installCommonTools [
+        age
         coreutils
         dig
         dnsutils
         gnupg
         gnutar
+        sops
       ]
       ++ [
         inetutils
