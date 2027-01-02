@@ -5,9 +5,25 @@ keys:
   - &lithium age1pq1xlyxem7jwz9m5f6j55hfqwfyknzheam6spdp2m8x32qee959sn3ja3t6ggfnxnzkzpuhmxuvws6qcuj4snjkzg56n9mcw3dfvks3hexygargq2pq6cpp2sftn2sped5ttm8xvp5c2g9eewy0eafz82jzfdgqcu8agwt32qwdt7rs4cdxjjdzxyjqz5cavyqtrkq3c5pgwaj9kdsye9xq0t9m2ezv7m6v998vkkzy0qerc5cxsl5znqyf3tjk4satqys9w7rv405cmna50es0g8qf0nqdesawn55g2pzewwud8wp92mxpc6e5cpvjxasqvrr4vfxzvwkrpf4cm9t82qhywl73sznznq4fqdf9pxnpdwxegu0mv4lfjj2da459y79zjwc9vvcn4jqy2cep5jjd5w4s4as4yhx2sf6pmzk7dftq66gxs9698nryyyugwqmvjvdzmpz50ujykm4z2eh3mgtvhunmmxz66cfuqxf0wng46k5x32kxeauv2nzqs66kz2sgcnp4m4zw37dka5zkkdvsvnzg7agdxv7d466zpawpvh360yrv2acmsjnf4war3jcq4qs99su2pnpf2y5nzwjvkmgk809ht0zx4ddfp4mpvjnrc3t6dpjn3f5ax492mx9l4wcfq9fqyhunjytt7gr43qw0ckk8mzkm2yu5xhjq3zmh5gvsrkr47tu94y63gc24xpnfzkydf6yucy3r3jnxgye03st5x7pn3sn6y4ze4pjvqflvpslqmwg0n0qhq2l22tp84yfzw24vxpufscpy75nzk4nwrvyyysp2jp7gqy3yl2s8g3m8j2fu72xm7264f54x4rns2ywvcdt8c9vzefyh6zthm7ymt2qwj0tv3qrrletnp03xddakh2ukgw6lmzvklsw26rzed3lgrr3xdrpfgknx89kpqynj3kwr9alkpjt5vyv7yddu6hdfyd0kk65ughk46sed9skqv3ur9tku34wg2zqs4wgp4vzkevnj6t3j5pgpcrz839hraw5gg4srq8qgxs0n2655s5e86zvrqjtg9xvq54uqgt82hst37kcn9duungfex5kavv4l6udg0erjaa9famvj8d09ezxgdphtjsuzc6mrm655krj02p4nugd2e246svncrmeh0ryfstrspjycce6ujq5vjkmu4sh5vwkc7zakqcf4373z4zd2nj3qqrdauejq62nh0hmhs8v9dxzxcqnsxl82h7ueaex9zcx8fhvt8n2lkwvkpyvvd3qjzx3kcmdhkelwqaegke9sfcvy5d4vg7jexkd4n9u20e6unyet7wdjx7lrk9sjd3hkxf5paks3kjngjr3q2c6kqdhn3pr7nw2p8tmkhpde5m0lkda9xw4fpfxzjkgxjk3ptg8uq6ugu2mtw5pqncykzqltt2ydqxtmlz57clpnef7kgp6zz25l0xzpeayy8s68qvv933h883k8zz9vt9smftvvr7qn4jeegxaqzye58gp4w6ctzwd9g0gxvh5l4wd0w93ee6ru7qdk0fntk8lfc2uquvvau8993w53twkwhqn6u6mvusg8wv340rtk4jz3wve5hyzcp894vatjjxw6v02wfn4pv6x3lz2cp65qdf8gekrskdrvzqpf2gft7ctszgkj924upfwscu6jw75q69sgvxhhvy0f39jw6zh4edq762grzyd9wz5drnwx759lc99lqha8dfpnq6kqdvqx636w3a9xm9wygl23rpzrgzaav76g44x8dxwvz6ex4dsrhj7fyy8r5nr0caa9sdm6nth5g79rhz6seqv5pcsmqr7h5ltynv20qzrrgrgy3mmhs67uvzsu90el38zhw0k6ruftqm524h5peq2uyzh40nxwvqcm0v0t2mhxsad0h47gqhwur0807d9fkrjjnt0sp986q65cvqxlxd2n
 
 creation_rules:
+  - path_regex: secrets/restic\.yaml$
+    key_groups:
+      - age:
+          - *quail
+          - *helium
+          - *lithium
   - path_regex: secrets/secrets\.yaml$
     key_groups:
       - age:
           - *quail
           - *helium
           - *hydrogen
+  - path_regex: secrets/restic-helium\.yaml$
+    key_groups:
+      - age:
+          - *quail
+          - *helium
+  - path_regex: secrets/restic-lithium\.yaml$
+    key_groups:
+      - age:
+          - *quail
+          - *lithium

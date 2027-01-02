@@ -4,11 +4,14 @@ in {
   imports = [
     ./hardware-configuration.nix
     ../../modules/services/jellyfin.nix
+    ../../modules/services/restic-server.nix
     ../../modules/services/ssh.nix
     ../../modules/system/boot-nixos.nix
     ../../modules/system/locale.nix
     ../../modules/system/nix.nix
   ];
+
+  sk.services.resticServer.maintenanceRepositories = ["immich" "postgresql"];
 
   networking = {
     hostName = machineDefs.hostname;
